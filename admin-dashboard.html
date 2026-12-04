@@ -845,8 +845,7 @@ function displayUploads(
    GENERATE MISSING THUMBNAILS
 ========================= */
 
-async function generateMissingThumbnails() {
-
+async function generateMissingThumbnails(button = thumbnailButton) {
     const confirmed =
         confirm(
             "Generate thumbnails for existing uploads that do not have one?"
@@ -856,11 +855,9 @@ async function generateMissingThumbnails() {
         return;
     }
 
-    thumbnailButton.disabled =
-        true;
+   button.disabled = true;
 
-    thumbnailButton.textContent =
-        "Generating...";
+button.textContent = "Generating...";
 
     message.textContent =
         "Generating missing thumbnails...";
@@ -925,11 +922,12 @@ async function generateMissingThumbnails() {
 
     } finally {
 
-        thumbnailButton.disabled =
-            false;
+        button.disabled = false;
 
-        thumbnailButton.textContent =
-            "Generate Thumbnails";
+button.textContent =
+    button === thumbnailManagerButton
+        ? "Generate Missing Thumbnails"
+        : "Generate Thumbnails";
 
     }
 }
