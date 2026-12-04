@@ -1126,6 +1126,16 @@ thumbnailButton.addEventListener(
     generateMissingThumbnails
 );
 
+    const thumbnailManagerButton =
+    document.getElementById("thumbnailManagerButton");
+
+thumbnailManagerButton.addEventListener(
+    "click",
+    function () {
+        generateMissingThumbnails(thumbnailManagerButton);
+    }
+);
+    
 logoutButton.addEventListener(
     "click",
     function () {
