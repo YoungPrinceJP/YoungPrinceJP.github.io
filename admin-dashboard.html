@@ -1459,6 +1459,118 @@ onclick="deleteOwnerPublication('${escapeHtml(item.id || "")}')"                
     });
 
 }
+
+/* =========================
+   STORY MANAGER
+========================= */
+
+async function loadStories() {
+
+    const storiesList =
+        document.getElementById("storiesList");
+
+    const storiesMessage =
+        document.getElementById("storiesMessage");
+
+    storiesList.innerHTML =
+        '<div class="empty">Loading your stories...</div>';
+
+    try {
+
+        const response = await fetch(
+            API_BASE_URL + "/api/admin/media",
+            {
+                headers: {
+                    "Authorization": "Bearer " + token
+                }
+            }
+        );
+
+        const data = await response.json();
+
+        if (response.status === 401) {
+
+            sessionStorage.removeItem(
+                "youngPrinceAdminToken"
+            );
+
+            window.location.href = "admin.html";
+
+            return;
+        }
+
+        if (!response.ok) {
+            throw new Error(
+                data.message || "Could not load stories."
+            );
+        }
+
+        const stories = (data.items || []).filter(
+            item => item.category === "Original Stories"
+        );
+
+        storiesList.innerHTML = "";
+
+        if (!stories.length) {
+
+            storiesList.innerHTML =
+                '<div class="empty">No published stories found.</div>';
+
+            return;
+        }
+
+        stories.forEach(item => {
+
+            const card = document.createElement("div");
+
+            card.className = "owner-card";
+
+            card.innerHTML = `
+                <span class="status">Published Story</span>
+
+                <h3>${escapeHtml(item.title || "Untitled Story")}</h3>
+
+                <p>${escapeHtml(item.description || "No description provided.")}</p>
+
+                <p>
+                    <strong>Published:</strong>
+                    ${escapeHtml(
+                        item.publishedAt
+                            ? new Date(item.publishedAt).toLocaleString()
+                            : "Unknown date"
+                    )}
+                </p>
+
+                <div class="actions">
+                    <button
+                        class="delete"
+                        type="button"
+                    >
+                        Delete Story
+                    </button>
+                </div>
+            `;
+
+            card.querySelector("button").addEventListener(
+                "click",
+                () => deleteOwnerPublication(item.id)
+            );
+
+            storiesList.appendChild(card);
+
+        });
+
+    } catch (error) {
+
+        console.error("STORY MANAGER ERROR:", error);
+
+        storiesMessage.textContent =
+            error.message || "Unable to load stories.";
+
+        storiesList.innerHTML = "";
+
+    }
+}
     
 /* =========================
    DELETE OWNER PUBLICATION
