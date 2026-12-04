@@ -546,10 +546,12 @@ function showAdminSection(section) {
 
     const media = document.getElementById("mediaSection");
     const community = document.getElementById("communitySection");
-
+const thumbnails = document.getElementById("thumbnailSection");
+    
     media.style.display = "none";
     community.style.display = "none";
-
+thumbnails.style.display = "none";
+    
     if (section === "media") {
         media.style.display = "block";
     }
