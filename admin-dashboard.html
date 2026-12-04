@@ -572,11 +572,13 @@ function showAdminSection(section) {
 
     const media = document.getElementById("mediaSection");
     const community = document.getElementById("communitySection");
-const thumbnails = document.getElementById("thumbnailSection");
+    const thumbnails = document.getElementById("thumbnailSection");
+    const stories = document.getElementById("storiesSection");
     
     media.style.display = "none";
     community.style.display = "none";
-thumbnails.style.display = "none";
+    thumbnails.style.display = "none";
+    stories.style.display = "none";
     
     if (section === "media") {
         media.style.display = "block";
@@ -590,9 +592,10 @@ thumbnails.style.display = "none";
     thumbnails.style.display = "block";
 }
 
-    if (section === "stories") {
-        alert("Story Manager is not set up yet.");
-    }
+   if (section === "stories") {
+    stories.style.display = "block";
+    loadStories();
+}
 }
     
 const API_BASE_URL =
