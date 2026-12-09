@@ -1465,6 +1465,7 @@ onclick="deleteOwnerPublication('${escapeHtml(item.id || "")}')"                
 
 }
 
+
 /* =========================
    STORY MANAGER
 ========================= */
@@ -1477,13 +1478,15 @@ async function loadStories() {
     const storiesMessage =
         document.getElementById("storiesMessage");
 
+    storiesMessage.textContent = "";
+
     storiesList.innerHTML =
         '<div class="empty">Loading your stories...</div>';
 
     try {
 
         const response = await fetch(
-            API_BASE_URL + "/api/admin/media",
+            API_BASE_URL + "/api/admin/stories",
             {
                 headers: {
                     "Authorization": "Bearer " + token
@@ -1510,16 +1513,14 @@ async function loadStories() {
             );
         }
 
-        const stories = (data.items || []).filter(
-            item => item.category === "Original Stories"
-        );
+        const stories = data.stories || [];
 
         storiesList.innerHTML = "";
 
         if (!stories.length) {
 
             storiesList.innerHTML =
-                '<div class="empty">No published stories found.</div>';
+                '<div class="empty">No stories in your catalogue yet.</div>';
 
             return;
         }
@@ -1538,19 +1539,17 @@ async function loadStories() {
                 <p>${escapeHtml(item.description || "No description provided.")}</p>
 
                 <p>
-                    <strong>Published:</strong>
-                    ${escapeHtml(
-                        item.publishedAt
-                            ? new Date(item.publishedAt).toLocaleString()
-                            : "Unknown date"
-                    )}
+                    <strong>Genre:</strong>
+                    ${escapeHtml(item.genre || "Not specified")}
+                </p>
+
+                <p>
+                    <strong>Reading page:</strong>
+                    ${escapeHtml(item.url || "Not specified")}
                 </p>
 
                 <div class="actions">
-                    <button
-                        class="delete"
-                        type="button"
-                    >
+                    <button class="delete" type="button">
                         Delete Story
                     </button>
                 </div>
@@ -1558,7 +1557,7 @@ async function loadStories() {
 
             card.querySelector("button").addEventListener(
                 "click",
-                () => deleteOwnerPublication(item.id)
+                () => deleteStory(item.id)
             );
 
             storiesList.appendChild(card);
@@ -1576,6 +1575,64 @@ async function loadStories() {
 
     }
 }
+
+    
+async function deleteStory(id) {
+
+    const confirmed = confirm(
+        "Are you sure you want to remove this story from your collection?"
+    );
+
+    if (!confirmed) {
+        return;
+    }
+
+    try {
+
+        const response = await fetch(
+            API_BASE_URL + "/api/admin/stories/" + encodeURIComponent(id),
+            {
+                method: "DELETE",
+                headers: {
+                    "Authorization": "Bearer " + token
+                }
+            }
+        );
+
+        const data = await response.json();
+
+        if (response.status === 401) {
+
+            sessionStorage.removeItem(
+                "youngPrinceAdminToken"
+            );
+
+            window.location.href = "admin.html";
+
+            return;
+        }
+
+        if (!response.ok) {
+            throw new Error(
+                data.message || "Could not delete story."
+            );
+        }
+
+        document.getElementById("storiesMessage").textContent =
+            data.message || "Story deleted successfully.";
+
+        await loadStories();
+
+    } catch (error) {
+
+        console.error("DELETE STORY ERROR:", error);
+
+        document.getElementById("storiesMessage").textContent =
+            error.message || "Unable to delete story.";
+
+    }
+}
+
     
 /* =========================
    DELETE OWNER PUBLICATION
