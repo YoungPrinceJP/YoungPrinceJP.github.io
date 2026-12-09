@@ -1828,6 +1828,41 @@ async function saveStory() {
     }
 }
 
+
+function editStory(id) {
+
+    const storiesList =
+        document.getElementById("storiesList");
+
+    const story = window.currentStories?.find(
+        item => item.id === id
+    );
+
+    if (!story) {
+        document.getElementById("storiesMessage").textContent =
+            "Story not found.";
+
+        return;
+    }
+
+    document.getElementById("storyId").value = story.id;
+    document.getElementById("storyTitle").value = story.title || "";
+    document.getElementById("storyGenre").value = story.genre || "";
+    document.getElementById("storyDescription").value =
+        story.description || "";
+    document.getElementById("storyUrl").value = story.url || "";
+    document.getElementById("storyCover").value =
+        story.coverClass || "";
+
+    document.getElementById("storyFormHeading").textContent =
+        "Edit Story";
+
+    document.getElementById("storiesMessage").textContent =
+        "Editing: " + story.title;
+
+    document.getElementById("storyTitle").focus();
+}
+
     
 /* =========================
    DELETE OWNER PUBLICATION
