@@ -1700,6 +1700,130 @@ async function deleteStory(id) {
 }
 
     
+async function saveStory() {
+
+    const id =
+        document.getElementById("storyId").value.trim();
+
+    const title =
+        document.getElementById("storyTitle").value.trim();
+
+    const genre =
+        document.getElementById("storyGenre").value.trim();
+
+    const description =
+        document.getElementById("storyDescription").value.trim();
+
+    const url =
+        document.getElementById("storyUrl").value.trim();
+
+    const coverClass =
+        document.getElementById("storyCover").value.trim();
+
+    const message =
+        document.getElementById("storiesMessage");
+
+    if (!title || !genre || !description || !url) {
+        message.textContent =
+            "Please complete the title, genre, description and reading page URL.";
+
+        return;
+    }
+
+    try {
+
+        message.textContent = "Saving story...";
+
+        const getResponse = await fetch(
+            API_BASE_URL + "/api/admin/stories",
+            {
+                headers: {
+                    "Authorization": "Bearer " + token
+                }
+            }
+        );
+
+        const currentData = await getResponse.json();
+
+        if (getResponse.status === 401) {
+            sessionStorage.removeItem("youngPrinceAdminToken");
+            window.location.href = "admin.html";
+            return;
+        }
+
+        if (!getResponse.ok) {
+            throw new Error(
+                currentData.message || "Could not retrieve stories."
+            );
+        }
+
+        const stories = currentData.stories || [];
+
+        const story = {
+            id: id || Date.now().toString(),
+            title,
+            genre,
+            description,
+            url,
+            coverClass
+        };
+
+        const existingIndex = stories.findIndex(
+            item => item.id === story.id
+        );
+
+        if (existingIndex >= 0) {
+            stories[existingIndex] = story;
+        } else {
+            stories.push(story);
+        }
+
+        const saveResponse = await fetch(
+            API_BASE_URL + "/api/admin/stories",
+            {
+                method: "POST",
+                headers: {
+                    "Authorization": "Bearer " + token,
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ stories })
+            }
+        );
+
+        const saveData = await saveResponse.json();
+
+        if (!saveResponse.ok) {
+            throw new Error(
+                saveData.message || "Could not save story."
+            );
+        }
+
+        message.textContent =
+            saveData.message || "Story saved successfully.";
+
+        document.getElementById("storyId").value = "";
+        document.getElementById("storyTitle").value = "";
+        document.getElementById("storyGenre").value = "";
+        document.getElementById("storyDescription").value = "";
+        document.getElementById("storyUrl").value = "";
+        document.getElementById("storyCover").value = "";
+
+        document.getElementById("storyFormHeading").textContent =
+            "Add New Story";
+
+        await loadStories();
+
+    } catch (error) {
+
+        console.error("SAVE STORY ERROR:", error);
+
+        message.textContent =
+            error.message || "Unable to save story.";
+
+    }
+}
+
+    
 /* =========================
    DELETE OWNER PUBLICATION
 ========================= */
