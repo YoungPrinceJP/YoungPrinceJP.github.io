@@ -488,6 +488,7 @@
 
 </section>
 
+
 <!-- STORY MANAGER -->
 
 <section id="storiesSection" style="display:none;">
@@ -497,6 +498,70 @@
         <h2>Story Manager</h2>
 
         <p>Manage your published original stories.</p>
+
+        <h3 id="storyFormHeading">Add New Story</h3>
+
+        <input
+            type="hidden"
+            id="storyId"
+        >
+
+        <label for="storyTitle">Story Title</label>
+        <input
+            type="text"
+            id="storyTitle"
+            placeholder="Enter story title"
+        >
+
+        <label for="storyGenre">Genre</label>
+        <input
+            type="text"
+            id="storyGenre"
+            placeholder="e.g. Fantasy Manga, Crime Drama"
+        >
+
+        <label for="storyDescription">Story Description</label>
+        <textarea
+            id="storyDescription"
+            rows="4"
+            placeholder="Write a short description"
+        ></textarea>
+
+        <label for="storyUrl">Reading Page URL</label>
+        <input
+            type="text"
+            id="storyUrl"
+            placeholder="e.g. primordia.html"
+        >
+
+        <label for="storyCover">Cover Style</label>
+        <input
+            type="text"
+            id="storyCover"
+            placeholder="e.g. primordia-cover"
+        >
+
+        <div class="actions">
+
+            <button
+                class="refresh"
+                id="saveStoryButton"
+                type="button"
+            >
+                Save Story
+            </button>
+
+            <button
+                class="delete"
+                id="cancelStoryEditButton"
+                type="button"
+            >
+                Cancel
+            </button>
+
+        </div>
+
+        <hr>
 
         <button
             class="refresh"
@@ -513,7 +578,8 @@
     </div>
 
 </section>
-    
+
+ 
     <section id="communitySection">
     <div class="top-bar">
 
