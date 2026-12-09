@@ -1586,6 +1586,8 @@ async function loadStories() {
 
         const stories = data.stories || [];
 
+        window.currentStories = stories;
+        
         storiesList.innerHTML = "";
 
         if (!stories.length) {
