@@ -1740,9 +1740,8 @@ async function deleteStory(id) {
             error.message || "Unable to delete story.";
 
     }
-}
+}    
 
-    
 async function saveStory() {
 
     const id =
@@ -1763,13 +1762,15 @@ async function saveStory() {
     const coverClass =
         document.getElementById("storyCover").value.trim();
 
+    const coverFile =
+        document.getElementById("storyCoverImage").files[0];
+
     const message =
         document.getElementById("storiesMessage");
 
     if (!title || !genre || !description || !url) {
         message.textContent =
             "Please complete the title, genre, description and reading page URL.";
-
         return;
     }
 
@@ -1802,13 +1803,58 @@ async function saveStory() {
 
         const stories = currentData.stories || [];
 
+        const existingStory = stories.find(
+            item => item.id === id
+        );
+
+        let coverImage =
+            existingStory?.coverImage || "";
+
+        // Upload a new cover only when a file is selected.
+        if (coverFile) {
+
+            message.textContent = "Uploading cover image...";
+
+            const formData = new FormData();
+
+            formData.append("cover", coverFile);
+
+            const uploadResponse = await fetch(
+                API_BASE_URL + "/api/admin/stories/cover",
+                {
+                    method: "POST",
+                    headers: {
+                        "Authorization": "Bearer " + token
+                    },
+                    body: formData
+                }
+            );
+
+            const uploadData = await uploadResponse.json();
+
+            if (uploadResponse.status === 401) {
+                sessionStorage.removeItem("youngPrinceAdminToken");
+                window.location.href = "admin.html";
+                return;
+            }
+
+            if (!uploadResponse.ok) {
+                throw new Error(
+                    uploadData.message || "Cover image upload failed."
+                );
+            }
+
+            coverImage = uploadData.coverImage;
+        }
+
         const story = {
             id: id || Date.now().toString(),
             title,
             genre,
             description,
             url,
-            coverClass
+            coverClass,
+            ...(coverImage ? { coverImage } : {})
         };
 
         const existingIndex = stories.findIndex(
@@ -1820,6 +1866,8 @@ async function saveStory() {
         } else {
             stories.push(story);
         }
+
+        message.textContent = "Saving story details...";
 
         const saveResponse = await fetch(
             API_BASE_URL + "/api/admin/stories",
@@ -1850,6 +1898,7 @@ async function saveStory() {
         document.getElementById("storyDescription").value = "";
         document.getElementById("storyUrl").value = "";
         document.getElementById("storyCover").value = "";
+        document.getElementById("storyCoverImage").value = "";
 
         document.getElementById("storyFormHeading").textContent =
             "Add New Story";
