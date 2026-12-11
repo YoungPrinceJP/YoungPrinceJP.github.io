@@ -1226,6 +1226,24 @@ document.getElementById("saveStoryButton").addEventListener(
     "click",
     saveStory
 );
+
+document.getElementById("cancelStoryEditButton").addEventListener(
+    "click",
+    function () {
+
+        document.getElementById("storyId").value = "";
+        document.getElementById("storyTitle").value = "";
+        document.getElementById("storyGenre").value = "";
+        document.getElementById("storyDescription").value = "";
+        document.getElementById("storyUrl").value = "";
+        document.getElementById("storyCover").value = "";
+
+        document.getElementById("storyFormHeading").textContent =
+            "Add New Story";
+
+        document.getElementById("storiesMessage").textContent = "";
+    }
+);
     
 thumbnailButton.addEventListener(
     "click",
