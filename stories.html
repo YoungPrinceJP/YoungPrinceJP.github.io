@@ -851,7 +851,7 @@ nav a.account-button:hover {
     </section>
 
     <section class="section" aria-label="Story collection">
-      <div class="stories">
+      <div class="stories" id="storiesContainer">
         <article class="story-card">
           <div class="story-cover primordia-cover"><h3>PRIMORDIA</h3></div>
           <div class="story-info">
@@ -915,5 +915,85 @@ nav a.account-button:hover {
       document.getElementById('year').textContent = new Date().getFullYear();
     })();
   </script>
+<script>
+async function loadPublishedStories() {
+
+    const container =
+        document.getElementById("storiesContainer");
+
+    try {
+
+        const response = await fetch(
+            "https://youngprincejp-github-io.onrender.com/api/stories"
+        );
+
+        if (!response.ok) {
+            throw new Error("Could not load stories.");
+        }
+
+        const data = await response.json();
+
+        const stories = data.stories || [];
+
+if (stories.length > 0) {
+    container.innerHTML = "";
+}
+      
+        stories.forEach(story => {
+
+            const card = document.createElement("article");
+
+            card.className = "story-card";
+
+            const cover = document.createElement("div");
+            cover.className =
+                "story-cover " + (story.coverClass || "");
+
+            const coverTitle = document.createElement("h3");
+            coverTitle.textContent = story.title || "Untitled Story";
+
+            cover.appendChild(coverTitle);
+
+            const info = document.createElement("div");
+            info.className = "story-info";
+
+            const category = document.createElement("div");
+            category.className = "category";
+            category.textContent = story.genre || "Original Story";
+
+            const title = document.createElement("h3");
+            title.textContent = story.title || "Untitled Story";
+
+            const description = document.createElement("p");
+            description.textContent =
+                story.description || "";
+
+            const link = document.createElement("a");
+            link.className = "button";
+            link.href = story.url || "#";
+            link.textContent = "Read Story →";
+
+            info.append(
+                category,
+                title,
+                description,
+                link
+            );
+
+            card.append(cover, info);
+
+            container.appendChild(card);
+
+        });
+
+    } catch (error) {
+
+        console.error("PUBLIC STORY LOADING ERROR:", error);
+
+    }
+}
+
+loadPublishedStories();
+</script>  
 </body>
 </html>
