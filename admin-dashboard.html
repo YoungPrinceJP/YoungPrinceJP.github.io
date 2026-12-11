@@ -1622,16 +1622,27 @@ async function loadStories() {
                 </p>
 
                 <div class="actions">
-                    <button class="delete" type="button">
-                        Delete Story
-                    </button>
-                </div>
+
+    <button class="refresh edit-story-button" type="button">
+        Edit Story
+    </button>
+
+    <button class="delete delete-story-button" type="button">
+        Delete Story
+    </button>
+
+</div>
             `;
 
-            card.querySelector("button").addEventListener(
-                "click",
-                () => deleteStory(item.id)
-            );
+            card.querySelector(".edit-story-button").addEventListener(
+    "click",
+    () => editStory(item.id)
+);
+
+card.querySelector(".delete-story-button").addEventListener(
+    "click",
+    () => deleteStory(item.id)
+);
 
             storiesList.appendChild(card);
 
