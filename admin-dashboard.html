@@ -1940,7 +1940,9 @@ function editStory(id) {
     document.getElementById("storyUrl").value = story.url || "";
     document.getElementById("storyCover").value =
         story.coverClass || "";
-
+    
+document.getElementById("storyCoverImage").value = "";
+    
     document.getElementById("storyFormHeading").textContent =
         "Edit Story";
 
