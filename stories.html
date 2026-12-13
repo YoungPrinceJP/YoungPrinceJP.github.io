@@ -946,10 +946,18 @@ if (stories.length > 0) {
             card.className = "story-card";
 
             const cover = document.createElement("div");
-            cover.className =
-                "story-cover " + (story.coverClass || "");
+cover.className =
+    "story-cover " + (story.coverClass || "");
 
-            const coverTitle = document.createElement("h3");
+if (story.coverImage) {
+    cover.style.backgroundImage =
+        `url("${story.coverImage}")`;
+
+    cover.style.backgroundSize = "cover";
+    cover.style.backgroundPosition = "center";
+}
+
+const coverTitle = document.createElement("h3");
             coverTitle.textContent = story.title || "Untitled Story";
 
             cover.appendChild(coverTitle);
