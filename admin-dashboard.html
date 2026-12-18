@@ -1498,7 +1498,45 @@ async function loadOwnerPublications() {
     }
 }
 
+/* TOGGLE PUBLICATION IMPORTANCE */
 
+async function toggleImportantPublication(id, currentStatus) {
+
+    try {
+
+        const response = await fetch(
+            API_BASE_URL + "/api/admin/media/" + encodeURIComponent(id) + "/important",
+            {
+                method: "PATCH",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": "Bearer " + token
+                },
+                body: JSON.stringify({
+                    important: !currentStatus
+                })
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(
+                data.message || "Could not update publication importance."
+            );
+        }
+
+        await loadOwnerPublications();
+
+    } catch (error) {
+
+        console.error("UPDATE IMPORTANCE ERROR:", error);
+
+        alert(error.message);
+
+    }
+}
+    
 /* DISPLAY OWNER PUBLICATIONS */
 
 function displayOwnerPublications(items) {
