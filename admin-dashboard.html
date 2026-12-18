@@ -1561,16 +1561,25 @@ function displayOwnerPublications(items) {
                 ${escapeHtml(date)}
             </p>
 
-            <div class="actions">
+          <div class="actions">
 
-                <button
-                    class="delete"
-                    type="button"
-onclick="deleteOwnerPublication('${escapeHtml(item.id || "")}')"                >
-                    Delete Publication
-                </button>
+    <button
+        class="refresh"
+        type="button"
+        onclick="toggleImportantPublication('${escapeHtml(item.id || "")}', ${Boolean(item.important)})"
+    >
+        ${item.important ? "Remove from Important Posts" : "Mark as Important"}
+    </button>
 
-            </div>
+    <button
+        class="delete"
+        type="button"
+        onclick="deleteOwnerPublication('${escapeHtml(item.id || "")}')"
+    >
+        Delete Publication
+    </button>
+
+</div>
 
         `;
 
