@@ -386,7 +386,185 @@
             margin: 0 auto;
         }
 
-        .community-card-content { padding: 14px; }
+        .community-card-content { padding: 18px 20px 12px; }
+
+        /* NEWS FEED: readable, single-column publication cards */
+        #newsFeedItems {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            gap: 22px;
+            max-width: 820px;
+            margin: 0 auto;
+        }
+
+        #newsFeedItems .community-card {
+            width: 100%;
+            border-radius: 15px;
+            border: 1px solid #e6e0e8;
+            box-shadow: 0 5px 20px rgba(36,19,55,.07);
+        }
+
+        #newsFeedItems .community-card:hover { transform: none; }
+
+        #newsFeedItems .community-card-content h3 {
+            color: #241337;
+            font-size: clamp(18px, 2.5vw, 22px);
+            line-height: 1.35;
+            margin-bottom: 9px;
+        }
+
+        #newsFeedItems .news-published {
+            display: block;
+            color: #817887;
+            font-size: 12px;
+            margin: 0 0 12px;
+        }
+
+        #newsFeedItems .news-description {
+            color: #49424f;
+            font-size: 14px;
+            line-height: 1.7;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            margin: 0 0 7px;
+        }
+
+        #newsFeedItems .news-description.is-collapsed {
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 5;
+            line-clamp: 5;
+            overflow: hidden;
+        }
+
+        #newsFeedItems .news-read-more {
+            border: 0;
+            padding: 3px 0 8px;
+            background: transparent;
+            color: #70408a;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        #newsFeedItems .news-media {
+            position: relative;
+            width: 100%;
+            background: #17131d;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        #newsFeedItems .news-image {
+            display: block;
+            width: 100%;
+            max-height: 560px;
+            object-fit: contain;
+            background: #17131d;
+        }
+
+        #newsFeedItems .news-video-preview {
+            display: block;
+            width: 100%;
+            max-height: 560px;
+            aspect-ratio: 16 / 9;
+            object-fit: contain;
+            background: #17131d;
+        }
+
+        #newsFeedItems .news-video-fallback {
+            display: block;
+            padding: 12px 16px;
+            color: #fff;
+            background: #241337;
+            font-size: 13px;
+        }
+
+        #newsFeedItems .news-video-fallback a {
+            color: #fff;
+            text-decoration: underline;
+            font-weight: 700;
+        }
+
+        #newsFeedItems .news-video-play {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            width: 66px;
+            height: 66px;
+            border: 2px solid rgba(255,255,255,.9);
+            border-radius: 50%;
+            background: rgba(36,19,55,.78);
+            color: white;
+            font-size: 27px;
+            padding-left: 5px;
+            cursor: pointer;
+            box-shadow: 0 4px 18px rgba(0,0,0,.35);
+        }
+
+        #newsFeedItems .news-video-hint {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            padding: 28px 14px 12px;
+            color: white;
+            font-size: 12px;
+            text-align: center;
+            background: linear-gradient(transparent, rgba(0,0,0,.7));
+            pointer-events: none;
+        }
+
+        .news-video-viewer {
+            position: fixed;
+            inset: 0;
+            z-index: 100000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 55px 16px 20px;
+            background: rgba(0,0,0,.96);
+        }
+
+        .news-video-viewer video {
+            display: block;
+            width: 100%;
+            max-width: 1100px;
+            max-height: 88vh;
+            background: #000;
+            object-fit: contain;
+        }
+
+        .news-video-close {
+            position: absolute;
+            top: 12px;
+            right: 16px;
+            width: 42px;
+            height: 42px;
+            border: 0;
+            border-radius: 50%;
+            background: rgba(255,255,255,.15);
+            color: #fff;
+            font-size: 28px;
+            cursor: pointer;
+        }
+
+        #newsFeedItems .news-attachment {
+            display: inline-block;
+            margin: 10px 20px 16px;
+            color: #70408a;
+            font-size: 13px;
+            font-weight: 700;
+            overflow-wrap: anywhere;
+        }
+
+        @media (max-width: 600px) {
+            #newsFeedItems { gap: 16px; }
+            #newsFeedItems .community-card-content { padding: 15px 15px 10px; }
+            #newsFeedItems .news-video-preview { max-height: 420px; }
+            #newsFeedItems .news-video-play { width: 58px; height: 58px; }
+        }
 
         .community-card-content h3 {
             margin: 0 0 6px;
@@ -951,14 +1129,57 @@ function openCommunityImage(imageUrl, imageTitle) {
   viewer.append(close, image, title);
   document.body.appendChild(viewer);
 }
+    function getMediaUrl(fileUrl) {
+      if (!fileUrl) return "";
+      if (/^https?:\/\//i.test(fileUrl)) return fileUrl;
+      return API.replace(/\/$/, "") + (fileUrl.startsWith("/") ? fileUrl : "/" + fileUrl);
+    }
+
+    function openCommunityVideo(videoUrl, videoTitle) {
+      const viewer = make("div", "news-video-viewer");
+      const close = make("button", "news-video-close", "×");
+      const video = make("video", "", "");
+      close.type = "button";
+      close.setAttribute("aria-label", "Close video");
+      video.src = videoUrl;
+      video.controls = true;
+      video.autoplay = true;
+      video.playsInline = true;
+      video.preload = "auto";
+      video.setAttribute("aria-label", videoTitle || "News video");
+
+      function onEscape(event) {
+        if (event.key === "Escape") closeViewer();
+      }
+
+      function closeViewer() {
+        video.pause();
+        video.removeAttribute("src");
+        video.load();
+        viewer.remove();
+        document.removeEventListener("keydown", onEscape);
+      }
+
+      close.addEventListener("click", closeViewer);
+      viewer.addEventListener("click", event => {
+        if (event.target === viewer) closeViewer();
+      });
+      document.addEventListener("keydown", onEscape);
+      viewer.append(close, video);
+      document.body.appendChild(viewer);
+      const playAttempt = video.play();
+      if (playAttempt && typeof playAttempt.catch === "function") playAttempt.catch(() => {});
+    }
+
     async function loadNews() {
       try {
-const response = await fetch(
-  API + "/api/media?category=" + encodeURIComponent("News Feed")
-);
-          if (!response.ok) throw new Error("News feed unavailable");
+        const response = await fetch(
+          API + "/api/media?category=" + encodeURIComponent("News Feed")
+        );
+        if (!response.ok) throw new Error("News feed unavailable");
+
         const data = await response.json();
-   const items = Array.isArray(data.items) ? data.items : [];
+        const items = Array.isArray(data.items) ? data.items : [];
         container.replaceChildren();
 
         if (!items.length) {
@@ -966,60 +1187,94 @@ const response = await fetch(
           return;
         }
 
-  items.forEach(item => {
-  const card = make("article", "community-card");
+        items.forEach(item => {
+          const card = make("article", "community-card");
+          const body = make("div", "community-card-content");
+          const title = make("h3", "", item.title || "Young Prince Update");
+          body.appendChild(title);
 
-  if (item.mimeType && item.mimeType.startsWith("image/") && item.fileUrl) {
-    const media = make("div", "community-media");
-    const image = make("img", "", "");
+          const published = item.publishedAt || item.reviewedAt || item.uploadedAt;
+          if (published) {
+            const date = new Date(published);
+            if (!Number.isNaN(date.getTime())) {
+              body.appendChild(make("small", "news-published", "Published " + date.toLocaleDateString()));
+            }
+          }
 
-    image.src = API + item.fileUrl;
-    image.alt = item.title || "Young Prince publication";
-    image.loading = "lazy";
-    image.style.width = "100%";
-    image.style.maxWidth = "100%";
-    image.style.height = "260px";
-    image.style.objectFit = "contain";
-    image.style.display = "block";
-    image.style.margin = "0 auto";
-    image.style.cursor = "zoom-in";
+          if (item.description) {
+            const description = make("p", "news-description", item.description);
+            const isLong = item.description.length > 320 || item.description.split("\n").length > 5;
+            if (isLong) {
+              description.classList.add("is-collapsed");
+              const readMore = make("button", "news-read-more", "Read more");
+              readMore.type = "button";
+              readMore.setAttribute("aria-expanded", "false");
+              readMore.addEventListener("click", () => {
+                const expanded = description.classList.toggle("is-collapsed") === false;
+                readMore.textContent = expanded ? "Show less" : "Read more";
+                readMore.setAttribute("aria-expanded", String(expanded));
+              });
+              body.append(description, readMore);
+            } else {
+              body.appendChild(description);
+            }
+          }
 
-    media.style.width = "100%";
-    media.style.maxWidth = "100%";
-    media.style.height = "260px";
-    media.style.overflow = "hidden";
-    media.style.cursor = "zoom-in";
-
-    media.appendChild(image);
-    media.addEventListener("click", () => {
-      openCommunityImage(image.src, image.alt);
-    });
-
-    card.appendChild(media);
-  }
-
-  const body = make("div", "community-card-content");
-          body.appendChild(make("h3", "", item.title || "Young Prince Update"));
-          if (item.description) body.appendChild(make("p", "", item.description));
-const published = item.publishedAt || item.reviewedAt || item.uploadedAt;
-if (published) {
-  const date = new Date(published);
-  if (!Number.isNaN(date.getTime())) {
-    body.appendChild(
-      make("small", "", "Published " + date.toLocaleDateString())
-    );
-  }
-}
-
-if (item.originalName) {
-  body.appendChild(
-    make("p", "community-author", "Attachment: " + item.originalName)
-  );
-}
+          // Put the publication text before its attached photo or video.
           card.appendChild(body);
+
+          const mediaUrl = getMediaUrl(item.fileUrl);
+          const mimeType = String(item.mimeType || item.mimetype || item.fileType || "").split(";")[0].trim().toLowerCase();
+
+          if (mediaUrl && mimeType.startsWith("image/")) {
+            const media = make("div", "news-media");
+            const image = make("img", "news-image");
+            image.src = mediaUrl;
+            image.alt = item.title || "Young Prince publication";
+            image.loading = "lazy";
+            media.appendChild(image);
+            media.addEventListener("click", () => openCommunityImage(image.src, image.alt));
+            card.appendChild(media);
+          } else if (mediaUrl && (
+            mimeType.startsWith("video/") ||
+            /\.(mp4|webm|ogg|mov|m4v)(?:$|[?#])/i.test(String(item.originalName || item.fileUrl || ""))
+          )) {
+            // Use the browser's native player directly in the post. This keeps
+            // the video visible and playable without relying on a modal overlay.
+            const media = make("div", "news-media");
+            const video = make("video", "news-video-preview");
+            const fallback = make("div", "news-video-fallback");
+            const link = make("a", "", "Open video in a new tab");
+            video.src = mediaUrl;
+            video.controls = true;
+            video.playsInline = true;
+            video.preload = "metadata";
+            video.setAttribute("aria-label", (item.title || "News") + " video");
+            link.href = mediaUrl;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            fallback.append("If the video does not play here, ", link, ".");
+            video.addEventListener("error", () => {
+              if (!fallback.isConnected) media.appendChild(fallback);
+            });
+            media.append(video, fallback);
+            card.appendChild(media);
+          } else if (mediaUrl && mimeType.startsWith("audio/")) {
+            const audio = make("audio", "community-audio");
+            audio.src = mediaUrl;
+            audio.controls = true;
+            audio.preload = "metadata";
+            card.appendChild(audio);
+          }
+
+          if (item.originalName) {
+            const attachment = make("p", "news-attachment", "Attachment: " + item.originalName);
+            card.appendChild(attachment);
+          }
+
           container.appendChild(card);
         });
-      } catch (_) {
+      } catch (error) {
         container.replaceChildren(make("p", "upload-empty", "The news feed could not load right now. Please try again later."));
       }
     }
