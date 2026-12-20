@@ -1382,5 +1382,114 @@ document.addEventListener("DOMContentLoaded", () => {
 })();
 </script>
 
+<script>
+(function () {
+    "use strict";
+
+    const API = "https://youngprincejp-github-io.onrender.com";
+    const container = document.getElementById("importantPostsContainer");
+
+    if (!container) return;
+
+    function createElement(tag, className, text) {
+        const element = document.createElement(tag);
+
+        if (className) element.className = className;
+        if (text !== undefined) element.textContent = text;
+
+        return element;
+    }
+
+    async function loadImportantPosts() {
+
+        try {
+
+            const response = await fetch(API + "/api/media");
+
+            if (!response.ok) {
+                throw new Error("Could not load publications.");
+            }
+
+            const data = await response.json();
+
+            const items = Array.isArray(data.items)
+                ? data.items.filter(item => item.important === true)
+                : [];
+
+            container.replaceChildren();
+
+            if (!items.length) {
+                container.appendChild(
+                    createElement(
+                        "p",
+                        "community-empty",
+                        "No important posts have been published yet."
+                    )
+                );
+                return;
+            }
+
+            items.forEach(item => {
+
+                const card = createElement("article", "important-post-card");
+
+                const category = createElement(
+                    "span",
+                    "important-post-category",
+                    item.category || "Young Prince Update"
+                );
+
+                card.appendChild(category);
+
+                // Media will be added in the next step.
+
+                card.appendChild(
+                    createElement(
+                        "h3",
+                        "",
+                        item.title || "Young Prince Update"
+                    )
+                );
+
+                if (item.description) {
+                    card.appendChild(
+                        createElement("p", "", item.description)
+                    );
+                }
+
+                if (item.publishedAt) {
+                    card.appendChild(
+                        createElement(
+                            "small",
+                            "important-post-date",
+                            new Date(item.publishedAt).toLocaleDateString()
+                        )
+                    );
+                }
+
+                container.appendChild(card);
+
+            });
+
+        } catch (error) {
+
+            console.error("IMPORTANT POSTS ERROR:", error);
+
+            container.replaceChildren(
+                createElement(
+                    "p",
+                    "community-error",
+                    "Important posts could not load right now."
+                )
+            );
+
+        }
+    }
+
+    loadImportantPosts();
+
+})();
+</script>
+    
 </body>
 </html>
