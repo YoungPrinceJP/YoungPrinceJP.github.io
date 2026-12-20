@@ -407,6 +407,37 @@
     </div>
 
     <div>
+        <label for="ownerSource">
+            News Source (Optional)
+        </label>
+
+        <input
+            type="text"
+            id="ownerSource"
+            name="source"
+            maxlength="300"
+            placeholder="e.g. Official statement, eyewitness, news organisation"
+        >
+    </div>
+
+    <div>
+        <label for="ownerVerification">
+            Verification Status
+        </label>
+
+        <select
+            id="ownerVerification"
+            name="verificationStatus"
+        >
+            <option value="">Not specified</option>
+            <option value="Verified">Verified</option>
+            <option value="Partially verified">Partially verified</option>
+            <option value="Unverified">Unverified</option>
+            <option value="Developing report">Developing report</option>
+        </select>
+    </div>
+       
+    <div>
         <label style="display:flex; align-items:center; gap:10px; cursor:pointer;">
             <input
                 type="checkbox"
