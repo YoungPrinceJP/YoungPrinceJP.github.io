@@ -879,14 +879,23 @@ nav a.account-button:hover {
     text-transform: uppercase;
 }
 
-.important-post-card img,
+.important-post-card img {
+    display: block;
+    width: 100%;
+    max-height: 220px;
+    object-fit: contain;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
 .important-post-card video {
     display: block;
     width: 100%;
-    max-height: 260px;
+    max-height: 220px;
+    background: #000;
     object-fit: contain;
     border-radius: 8px;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
 }
 
 .important-post-card audio {
