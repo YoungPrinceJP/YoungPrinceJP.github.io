@@ -1460,9 +1460,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
 if (item.mimeType) {
 
-    const fileUrl =
-        API + "/api/media/" + encodeURIComponent(item.id) + "/file";
-
+    const fileUrl = item.fileUrl
+    ? API + item.fileUrl
+    : API + "/api/media/" + encodeURIComponent(item.id) + "/file";
     if (item.mimeType.startsWith("image/")) {
 
         const image = createElement("img");
