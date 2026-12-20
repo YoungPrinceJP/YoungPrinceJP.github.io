@@ -1441,7 +1441,51 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 card.appendChild(category);
 
-                // Media will be added in the next step.
+                // DISPLAY MEDIA ONLY WHEN A FILE EXISTS
+
+if (item.mimeType) {
+
+    const fileUrl =
+        API + "/api/media/" + encodeURIComponent(item.id) + "/file";
+
+    if (item.mimeType.startsWith("image/")) {
+
+        const image = createElement("img");
+        image.src = fileUrl;
+        image.alt = item.title || "Important publication";
+        image.loading = "lazy";
+        card.appendChild(image);
+
+    } else if (item.mimeType.startsWith("video/")) {
+
+        const video = createElement("video");
+        video.src = fileUrl;
+        video.controls = true;
+        video.preload = "metadata";
+        card.appendChild(video);
+
+    } else if (item.mimeType.startsWith("audio/")) {
+
+        const audio = createElement("audio");
+        audio.src = fileUrl;
+        audio.controls = true;
+        card.appendChild(audio);
+
+    } else {
+
+        const attachment = createElement(
+            "a",
+            "",
+            item.originalName || "Open attachment"
+        );
+
+        attachment.href = fileUrl;
+        attachment.target = "_blank";
+        attachment.rel = "noopener noreferrer";
+        card.appendChild(attachment);
+
+    }
+}
 
                 card.appendChild(
                     createElement(
