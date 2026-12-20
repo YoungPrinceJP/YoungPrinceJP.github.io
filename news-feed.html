@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="The latest updates and announcements from Young Prince.">
+    <meta name="description" content="News, announcements and community reports from Young Prince.">
     <meta name="theme-color" content="#241337">
     <title>News Feed | Young Prince</title>
     <style>
@@ -388,63 +388,148 @@
 
         .community-card-content { padding: 18px 20px 12px; }
 
-        /* NEWS FEED: readable, single-column publication cards */
+        /* NEWS FEED: publication cards */
         #newsFeedItems {
             display: grid;
             grid-template-columns: minmax(0, 1fr);
             gap: 22px;
             max-width: 820px;
             margin: 0 auto;
+            align-items: start;
         }
 
         #newsFeedItems .community-card {
             width: 100%;
-            border-radius: 15px;
+            min-width: 0;
+            background: #fff;
             border: 1px solid #e6e0e8;
+            border-radius: 16px;
+            overflow: hidden;
             box-shadow: 0 5px 20px rgba(36,19,55,.07);
         }
 
-        #newsFeedItems .community-card:hover { transform: none; }
+        #newsFeedItems .community-card:hover {
+            transform: none;
+            box-shadow: 0 5px 20px rgba(36,19,55,.07);
+        }
+
+        #newsFeedItems .community-card-content {
+            padding: 22px 24px 16px;
+        }
+
+        #newsFeedItems .news-category {
+            display: inline-flex;
+            align-items: center;
+            margin: 0 0 10px;
+            padding: 5px 10px;
+            border-radius: 30px;
+            background: #f1e9f5;
+            color: #59316e;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
 
         #newsFeedItems .community-card-content h3 {
             color: #241337;
-            font-size: clamp(18px, 2.5vw, 22px);
+            font-size: clamp(19px, 2.5vw, 24px);
             line-height: 1.35;
-            margin-bottom: 9px;
+            margin: 0 0 8px;
+            overflow-wrap: anywhere;
         }
 
         #newsFeedItems .news-published {
             display: block;
             color: #817887;
             font-size: 12px;
-            margin: 0 0 12px;
+            margin: 0 0 15px;
         }
 
-        #newsFeedItems .news-description {
+        #newsFeedItems .news-rich-text {
             color: #49424f;
             font-size: 14px;
-            line-height: 1.7;
-            white-space: pre-wrap;
+            line-height: 1.75;
             overflow-wrap: anywhere;
-            margin: 0 0 7px;
         }
 
-        #newsFeedItems .news-description.is-collapsed {
-            display: -webkit-box;
-            -webkit-box-orient: vertical;
-            -webkit-line-clamp: 5;
-            line-clamp: 5;
+        #newsFeedItems .news-rich-text.is-collapsed {
+            max-height: 12.5em;
             overflow: hidden;
+            position: relative;
+        }
+
+        #newsFeedItems .news-rich-text.is-collapsed::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 3.5em;
+            background: linear-gradient(transparent, #fff);
+            pointer-events: none;
+        }
+
+        #newsFeedItems .news-rich-text p {
+            margin: 0 0 11px;
+            white-space: normal;
+        }
+
+        #newsFeedItems .news-rich-text h2,
+        #newsFeedItems .news-rich-text h3,
+        #newsFeedItems .news-rich-text h4 {
+            color: #30203e;
+            line-height: 1.35;
+            margin: 17px 0 8px;
+        }
+
+        #newsFeedItems .news-rich-text h2 { font-size: 18px; }
+        #newsFeedItems .news-rich-text h3 { font-size: 16px; }
+        #newsFeedItems .news-rich-text h4 { font-size: 14px; }
+
+        #newsFeedItems .news-rich-text ul {
+            margin: 0 0 12px 22px;
+            padding: 0;
+        }
+
+        #newsFeedItems .news-rich-text li {
+            margin: 4px 0;
+            padding-left: 3px;
+        }
+
+        #newsFeedItems .news-rich-text blockquote {
+            margin: 12px 0;
+            padding: 9px 14px;
+            border-left: 3px solid #9b79ae;
+            background: #f8f5fa;
+            color: #5d5365;
+        }
+
+        #newsFeedItems .news-rich-text hr {
+            border: 0;
+            border-top: 1px solid #eee8f0;
+            margin: 14px 0;
+        }
+
+        #newsFeedItems .news-rich-text a {
+            color: #70408a;
+            text-decoration: underline;
+            overflow-wrap: anywhere;
         }
 
         #newsFeedItems .news-read-more {
             border: 0;
-            padding: 3px 0 8px;
+            padding: 7px 0 3px;
             background: transparent;
             color: #70408a;
             font-size: 13px;
-            font-weight: 700;
+            font-weight: 800;
             cursor: pointer;
+        }
+
+        #newsFeedItems .news-read-more:hover {
+            color: #4d2864;
+            text-decoration: underline;
         }
 
         #newsFeedItems .news-media {
@@ -452,38 +537,36 @@
             width: 100%;
             background: #17131d;
             overflow: hidden;
-            cursor: pointer;
         }
 
         #newsFeedItems .news-image {
             display: block;
             width: 100%;
-            max-height: 560px;
+            max-height: 600px;
             object-fit: contain;
             background: #17131d;
+            cursor: zoom-in;
+        }
+
+        #newsFeedItems .news-video-card {
+            position: relative;
+            display: block;
+            width: 100%;
+            padding: 0;
+            border: 0;
+            background: #17131d;
+            cursor: pointer;
+            text-align: center;
         }
 
         #newsFeedItems .news-video-preview {
             display: block;
             width: 100%;
-            max-height: 560px;
+            max-height: 520px;
             aspect-ratio: 16 / 9;
             object-fit: contain;
             background: #17131d;
-        }
-
-        #newsFeedItems .news-video-fallback {
-            display: block;
-            padding: 12px 16px;
-            color: #fff;
-            background: #241337;
-            font-size: 13px;
-        }
-
-        #newsFeedItems .news-video-fallback a {
-            color: #fff;
-            text-decoration: underline;
-            font-weight: 700;
+            pointer-events: none;
         }
 
         #newsFeedItems .news-video-play {
@@ -491,12 +574,12 @@
             left: 50%;
             top: 50%;
             transform: translate(-50%, -50%);
-            width: 66px;
-            height: 66px;
-            border: 2px solid rgba(255,255,255,.9);
+            width: 68px;
+            height: 68px;
+            border: 2px solid rgba(255,255,255,.92);
             border-radius: 50%;
-            background: rgba(36,19,55,.78);
-            color: white;
+            background: rgba(36,19,55,.82);
+            color: #fff;
             font-size: 27px;
             padding-left: 5px;
             cursor: pointer;
@@ -508,12 +591,54 @@
             left: 0;
             right: 0;
             bottom: 0;
-            padding: 28px 14px 12px;
-            color: white;
+            padding: 30px 14px 13px;
+            color: #fff;
             font-size: 12px;
+            font-weight: 700;
             text-align: center;
-            background: linear-gradient(transparent, rgba(0,0,0,.7));
+            background: linear-gradient(transparent, rgba(0,0,0,.75));
             pointer-events: none;
+        }
+
+        #newsFeedItems .news-media-fallback {
+            display: block;
+            padding: 13px 16px;
+            color: #fff;
+            background: #241337;
+            font-size: 13px;
+        }
+
+        #newsFeedItems .news-media-fallback[hidden] {
+            display: none !important;
+        }
+
+        #newsFeedItems .news-media-fallback a {
+            color: #fff;
+            text-decoration: underline;
+            font-weight: 700;
+        }
+
+        #newsFeedItems .news-audio-wrap {
+            padding: 14px 20px;
+            background: #faf8fb;
+        }
+
+        #newsFeedItems .news-audio {
+            display: block;
+            width: 100%;
+        }
+
+        #newsFeedItems .news-attachment {
+            margin: 12px 22px 17px;
+            color: #756d79;
+            font-size: 12px;
+            overflow-wrap: anywhere;
+        }
+
+        #newsFeedItems .news-attachment a {
+            color: #70408a;
+            font-weight: 700;
+            text-decoration: underline;
         }
 
         .news-video-viewer {
@@ -523,7 +648,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 55px 16px 20px;
+            padding: 60px 16px 20px;
             background: rgba(0,0,0,.96);
         }
 
@@ -540,30 +665,48 @@
             position: absolute;
             top: 12px;
             right: 16px;
-            width: 42px;
-            height: 42px;
+            width: 44px;
+            height: 44px;
             border: 0;
             border-radius: 50%;
-            background: rgba(255,255,255,.15);
+            background: rgba(255,255,255,.16);
             color: #fff;
             font-size: 28px;
             cursor: pointer;
         }
 
-        #newsFeedItems .news-attachment {
-            display: inline-block;
-            margin: 10px 20px 16px;
-            color: #70408a;
-            font-size: 13px;
-            font-weight: 700;
-            overflow-wrap: anywhere;
+        .news-video-close:focus-visible,
+        #newsFeedItems button:focus-visible,
+        #newsFeedItems a:focus-visible {
+            outline: 3px solid #c79a27;
+            outline-offset: 3px;
         }
 
         @media (max-width: 600px) {
             #newsFeedItems { gap: 16px; }
-            #newsFeedItems .community-card-content { padding: 15px 15px 10px; }
+            #newsFeedItems .community-card-content { padding: 17px 16px 13px; }
             #newsFeedItems .news-video-preview { max-height: 420px; }
             #newsFeedItems .news-video-play { width: 58px; height: 58px; }
+            #newsFeedItems .news-attachment { margin-left: 16px; margin-right: 16px; }
+        }
+
+
+        #newsFeedItems .community-loading,
+        #newsFeedItems .community-empty,
+        #newsFeedItems .community-error {
+            text-align: center;
+            padding: 28px 16px;
+            color: #756d79;
+            font-size: 14px;
+            background: #fff;
+            border: 1px dashed #ded5e3;
+            border-radius: 13px;
+        }
+
+        #newsFeedItems .community-error {
+            color: #8b3434;
+            background: #fff8f8;
+            border-color: #e8caca;
         }
 
         .community-card-content h3 {
@@ -1009,6 +1152,7 @@ nav a.account-button:hover {
       <nav id="mainNav" aria-label="Main navigation">
         <a href="index.html">Home</a>
         <a href="stories.html">Stories</a>
+        <a href="news-feed.html" aria-current="page">News Feed</a>
         <a href="community-upload.html">Community Uploads</a>
         <a href="community-feed.html">Community Feed</a>
       </nav>
@@ -1018,16 +1162,16 @@ nav a.account-button:hover {
   <section class="hero">
     <small>YOUNG PRINCE · LATEST UPDATES</small>
     <h1>News Feed</h1>
-    <p>Stay up to date with the latest announcements, releases, and updates from Young Prince.</p>
+    <p>Read the latest announcements, published reports and community developments from Young Prince.</p>
   </section>
 
   <main>
     <section class="section" id="news-feed">
       <div class="section-heading">
         <h2>Latest News &amp; Announcements</h2>
-        <p>Updates published through the Young Prince community upload system.</p>
+        <p>News and updates published by Young Prince. Developing reports are identified clearly, and source information is retained where provided.</p>
       </div>
-      <div id="newsFeedItems" class="community-uploads" aria-live="polite">
+      <div id="newsFeedItems" aria-live="polite" aria-busy="true">
         <p class="upload-empty">Loading the latest news…</p>
       </div>
     </section>
@@ -1059,86 +1203,194 @@ nav a.account-button:hover {
   <script>
   (function () {
     "use strict";
+
     const API = "https://youngprincejp-github-io.onrender.com";
     const container = document.getElementById("newsFeedItems");
+
+    if (!container) return;
 
     function make(tag, className, value) {
       const node = document.createElement(tag);
       if (className) node.className = className;
-      if (value !== undefined) node.textContent = value;
+      if (value !== undefined && value !== null) node.textContent = value;
       return node;
     }
-function openCommunityImage(imageUrl, imageTitle) {
-  const viewer = make("div", "community-image-viewer");
-  const close = make("button", "community-image-close", "×");
-  const image = make("img", "community-full-image");
-  const title = make("div", "community-image-title", imageTitle);
 
-  viewer.style.cssText = `
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,0.95);
-    z-index: 99999;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-  `;
-
-  close.style.cssText = `
-    position: absolute;
-    top: 15px;
-    right: 20px;
-    width: 45px;
-    height: 45px;
-    font-size: 32px;
-    color: white;
-    background: transparent;
-    border: none;
-    cursor: pointer;
-  `;
-
-  image.src = imageUrl;
-  image.alt = imageTitle;
-  image.style.cssText = `
-    max-width: 95%;
-    max-height: 85vh;
-    width: auto;
-    height: auto;
-    object-fit: contain;
-    border-radius: 8px;
-  `;
-
-  title.style.cssText = `
-    color: white;
-    text-align: center;
-    margin-top: 12px;
-  `;
-
-  function closeViewer() {
-    viewer.remove();
-  }
-
-  close.addEventListener("click", closeViewer);
-
-  viewer.addEventListener("click", event => {
-    if (event.target === viewer) closeViewer();
-  });
-
-  viewer.append(close, image, title);
-  document.body.appendChild(viewer);
-}
     function getMediaUrl(fileUrl) {
       if (!fileUrl) return "";
       if (/^https?:\/\//i.test(fileUrl)) return fileUrl;
-      return API.replace(/\/$/, "") + (fileUrl.startsWith("/") ? fileUrl : "/" + fileUrl);
+      return API.replace(/\/$/, "") +
+        (fileUrl.startsWith("/") ? fileUrl : "/" + fileUrl);
     }
 
-    function openCommunityVideo(videoUrl, videoTitle) {
+    function formatPublishedDate(item) {
+      const value = item.publishedAt || item.reviewedAt || item.uploadedAt;
+      if (!value) return "";
+
+      const date = new Date(value);
+      if (Number.isNaN(date.getTime())) return "";
+
+      return date.toLocaleString("en-NG", {
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+        timeZone: "Africa/Lagos"
+      }) + " WAT";
+    }
+
+    // Render a small, safe subset of Markdown without inserting raw HTML.
+    function appendInlineMarkdown(parent, text) {
+      const pattern = /(\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`|\[[^\]]+\]\(https?:\/\/[^)\s]+\))/g;
+      let lastIndex = 0;
+      let match;
+
+      while ((match = pattern.exec(text)) !== null) {
+        if (match.index > lastIndex) {
+          parent.appendChild(document.createTextNode(text.slice(lastIndex, match.index)));
+        }
+
+        const token = match[0];
+
+        if (token.startsWith("**")) {
+          const strong = make("strong", "", token.slice(2, -2));
+          parent.appendChild(strong);
+        } else if (token.startsWith("*")) {
+          const italic = make("em", "", token.slice(1, -1));
+          parent.appendChild(italic);
+        } else if (token.startsWith("`")) {
+          const code = make("code", "", token.slice(1, -1));
+          parent.appendChild(code);
+        } else {
+          const linkMatch = token.match(/^\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)$/);
+          if (linkMatch) {
+            const link = make("a", "", linkMatch[1]);
+            link.href = linkMatch[2];
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            parent.appendChild(link);
+          }
+        }
+
+        lastIndex = pattern.lastIndex;
+      }
+
+      if (lastIndex < text.length) {
+        parent.appendChild(document.createTextNode(text.slice(lastIndex)));
+      }
+    }
+
+    function renderDescription(rawText) {
+      const wrapper = make("div", "news-rich-text");
+      const lines = String(rawText || "").replace(/\r\n?/g, "\n").split("\n");
+      let paragraphLines = [];
+      let list = null;
+
+      function flushParagraph() {
+        if (!paragraphLines.length) return;
+        const paragraph = make("p");
+        appendInlineMarkdown(paragraph, paragraphLines.join(" "));
+        wrapper.appendChild(paragraph);
+        paragraphLines = [];
+      }
+
+      function closeList() {
+        list = null;
+      }
+
+      lines.forEach(line => {
+        const trimmed = line.trim();
+
+        if (!trimmed) {
+          flushParagraph();
+          closeList();
+          return;
+        }
+
+        const heading = trimmed.match(/^(#{1,3})\s+(.+)$/);
+        if (heading) {
+          flushParagraph();
+          closeList();
+          const level = Math.min(heading[1].length + 1, 4);
+          const headingNode = make("h" + level);
+          appendInlineMarkdown(headingNode, heading[2]);
+          wrapper.appendChild(headingNode);
+          return;
+        }
+
+        if (/^[-*_]{3,}$/.test(trimmed)) {
+          flushParagraph();
+          closeList();
+          wrapper.appendChild(make("hr"));
+          return;
+        }
+
+        const bullet = trimmed.match(/^[-*]\s+(.+)$/);
+        if (bullet) {
+          flushParagraph();
+          if (!list) {
+            list = make("ul");
+            wrapper.appendChild(list);
+          }
+          const item = make("li");
+          appendInlineMarkdown(item, bullet[1]);
+          list.appendChild(item);
+          return;
+        }
+
+        const quote = trimmed.match(/^>\s?(.*)$/);
+        if (quote) {
+          flushParagraph();
+          closeList();
+          const blockquote = make("blockquote");
+          appendInlineMarkdown(blockquote, quote[1]);
+          wrapper.appendChild(blockquote);
+          return;
+        }
+
+        closeList();
+        paragraphLines.push(trimmed);
+      });
+
+      flushParagraph();
+      return wrapper;
+    }
+
+    function openImageViewer(imageUrl, imageTitle) {
+      const viewer = make("div", "community-image-viewer");
+      const close = make("button", "community-image-close", "×");
+      const image = make("img", "community-full-image");
+      const title = make("div", "community-image-title", imageTitle || "Young Prince image");
+
+      close.type = "button";
+      close.setAttribute("aria-label", "Close image");
+      image.src = imageUrl;
+      image.alt = imageTitle || "Young Prince publication";
+
+      function closeViewer() {
+        viewer.remove();
+        document.removeEventListener("keydown", onEscape);
+      }
+
+      function onEscape(event) {
+        if (event.key === "Escape") closeViewer();
+      }
+
+      close.addEventListener("click", closeViewer);
+      viewer.addEventListener("click", event => {
+        if (event.target === viewer) closeViewer();
+      });
+      document.addEventListener("keydown", onEscape);
+      viewer.append(close, image, title);
+      document.body.appendChild(viewer);
+    }
+
+    function openVideoViewer(videoUrl, videoTitle) {
       const viewer = make("div", "news-video-viewer");
       const close = make("button", "news-video-close", "×");
-      const video = make("video", "", "");
+      const video = make("video");
+
       close.type = "button";
       close.setAttribute("aria-label", "Close video");
       video.src = videoUrl;
@@ -1148,16 +1400,16 @@ function openCommunityImage(imageUrl, imageTitle) {
       video.preload = "auto";
       video.setAttribute("aria-label", videoTitle || "News video");
 
-      function onEscape(event) {
-        if (event.key === "Escape") closeViewer();
-      }
-
       function closeViewer() {
         video.pause();
         video.removeAttribute("src");
         video.load();
         viewer.remove();
         document.removeEventListener("keydown", onEscape);
+      }
+
+      function onEscape(event) {
+        if (event.key === "Escape") closeViewer();
       }
 
       close.addEventListener("click", closeViewer);
@@ -1167,117 +1419,198 @@ function openCommunityImage(imageUrl, imageTitle) {
       document.addEventListener("keydown", onEscape);
       viewer.append(close, video);
       document.body.appendChild(viewer);
+
       const playAttempt = video.play();
-      if (playAttempt && typeof playAttempt.catch === "function") playAttempt.catch(() => {});
+      if (playAttempt && typeof playAttempt.catch === "function") {
+        playAttempt.catch(() => {
+          video.controls = true;
+        });
+      }
+    }
+
+    function addMedia(card, item, mediaUrl, mimeType) {
+      if (!mediaUrl || !mimeType) return;
+
+      if (mimeType.startsWith("image/")) {
+        const media = make("div", "news-media");
+        const image = make("img", "news-image");
+        image.src = mediaUrl;
+        image.alt = item.title || "Young Prince publication";
+        image.loading = "lazy";
+        image.addEventListener("click", () => openImageViewer(image.src, image.alt));
+        media.appendChild(image);
+        card.appendChild(media);
+        return;
+      }
+
+      if (
+        mimeType.startsWith("video/") ||
+        /\.(mp4|webm|ogg|mov|m4v)(?:$|[?#])/i.test(
+          String(item.originalName || item.fileUrl || "")
+        )
+      ) {
+        const media = make("div", "news-media");
+        const previewButton = make("button", "news-video-card");
+        const preview = make("video", "news-video-preview");
+        const play = make("span", "news-video-play", "▶");
+        const hint = make("span", "news-video-hint", "Tap to watch video");
+        const fallback = make("div", "news-media-fallback");
+        const link = make("a", "", "Open video in a new tab");
+
+        preview.muted = true;
+        preview.playsInline = true;
+        preview.preload = "metadata";
+        preview.src = mediaUrl;
+        preview.setAttribute("aria-hidden", "true");
+
+        previewButton.type = "button";
+        previewButton.setAttribute(
+          "aria-label",
+          "Play video: " + (item.title || "Young Prince news")
+        );
+        previewButton.addEventListener("click", () => {
+          openVideoViewer(mediaUrl, item.title || "Young Prince news");
+        });
+
+        play.setAttribute("aria-hidden", "true");
+        hint.setAttribute("aria-hidden", "true");
+        previewButton.append(preview, play, hint);
+
+        link.href = mediaUrl;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        fallback.append("If the video cannot be played here, ", link, ".");
+        fallback.hidden = true;
+
+        preview.addEventListener("error", () => {
+          fallback.hidden = false;
+        });
+
+        media.append(previewButton, fallback);
+        card.appendChild(media);
+        return;
+      }
+
+      if (mimeType.startsWith("audio/")) {
+        const audioWrap = make("div", "news-audio-wrap");
+        const audio = make("audio", "news-audio");
+        audio.src = mediaUrl;
+        audio.controls = true;
+        audio.preload = "metadata";
+        audioWrap.appendChild(audio);
+        card.appendChild(audioWrap);
+        return;
+      }
+
+      // Other supported files (for example, PDF documents) get a link,
+      // but no empty media frame is created.
+      const attachment = make("p", "news-attachment");
+      const link = make("a", "", item.originalName || "Open attachment");
+      link.href = mediaUrl;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      attachment.append("Attachment: ", link);
+      card.appendChild(attachment);
+    }
+
+    function createNewsCard(item) {
+      const card = make("article", "community-card");
+      const body = make("div", "community-card-content");
+      const category = make("span", "news-category", item.category || "News Feed");
+      const title = make("h3", "", item.title || "Young Prince Update");
+
+      body.append(category, title);
+
+      const publishedText = formatPublishedDate(item);
+      if (publishedText) {
+        body.appendChild(make("small", "news-published", "Published " + publishedText));
+      }
+
+      if (item.description) {
+        const description = renderDescription(item.description);
+        const isLong =
+          String(item.description).length > 420 ||
+          String(item.description).split("\n").length > 7;
+
+        if (isLong) {
+          description.classList.add("is-collapsed");
+          const readMore = make("button", "news-read-more", "Read full report");
+          readMore.type = "button";
+          readMore.setAttribute("aria-expanded", "false");
+          readMore.addEventListener("click", () => {
+            const expanded = description.classList.toggle("is-collapsed") === false;
+            readMore.textContent = expanded ? "Show less" : "Read full report";
+            readMore.setAttribute("aria-expanded", String(expanded));
+          });
+          body.append(description, readMore);
+        } else {
+          body.appendChild(description);
+        }
+      }
+
+      card.appendChild(body);
+
+      const mediaUrl = getMediaUrl(item.fileUrl);
+      const mimeType = String(
+        item.mimeType || item.mimetype || item.fileType || ""
+      ).split(";")[0].trim().toLowerCase();
+
+      addMedia(card, item, mediaUrl, mimeType);
+      return card;
     }
 
     async function loadNews() {
+      container.setAttribute("aria-busy", "true");
+      container.replaceChildren(
+        make("p", "community-loading", "Loading the latest Young Prince news…")
+      );
+
       try {
         const response = await fetch(
-          API + "/api/media?category=" + encodeURIComponent("News Feed")
+          API + "/api/media?category=" + encodeURIComponent("News Feed"),
+          { headers: { "Accept": "application/json" } }
         );
-        if (!response.ok) throw new Error("News feed unavailable");
+
+        if (!response.ok) {
+          throw new Error("News feed request failed: " + response.status);
+        }
 
         const data = await response.json();
-        const items = Array.isArray(data.items) ? data.items : [];
+        const items = Array.isArray(data.items) ? data.items.slice() : [];
+
+        items.sort((a, b) => {
+          const dateA = new Date(a.publishedAt || a.reviewedAt || a.uploadedAt || 0).getTime();
+          const dateB = new Date(b.publishedAt || b.reviewedAt || b.uploadedAt || 0).getTime();
+          return dateB - dateA;
+        });
+
         container.replaceChildren();
 
         if (!items.length) {
-          container.appendChild(make("p", "upload-empty", "No news has been published yet. Check back soon."));
+          container.appendChild(
+            make("p", "community-empty", "No news has been published yet. Check back soon.")
+          );
           return;
         }
 
-        items.forEach(item => {
-          const card = make("article", "community-card");
-          const body = make("div", "community-card-content");
-          const title = make("h3", "", item.title || "Young Prince Update");
-          body.appendChild(title);
+        const fragment = document.createDocumentFragment();
+        items.forEach(item => fragment.appendChild(createNewsCard(item)));
+        container.appendChild(fragment);
 
-          const published = item.publishedAt || item.reviewedAt || item.uploadedAt;
-          if (published) {
-            const date = new Date(published);
-            if (!Number.isNaN(date.getTime())) {
-              body.appendChild(make("small", "news-published", "Published " + date.toLocaleDateString()));
-            }
-          }
-
-          if (item.description) {
-            const description = make("p", "news-description", item.description);
-            const isLong = item.description.length > 320 || item.description.split("\n").length > 5;
-            if (isLong) {
-              description.classList.add("is-collapsed");
-              const readMore = make("button", "news-read-more", "Read more");
-              readMore.type = "button";
-              readMore.setAttribute("aria-expanded", "false");
-              readMore.addEventListener("click", () => {
-                const expanded = description.classList.toggle("is-collapsed") === false;
-                readMore.textContent = expanded ? "Show less" : "Read more";
-                readMore.setAttribute("aria-expanded", String(expanded));
-              });
-              body.append(description, readMore);
-            } else {
-              body.appendChild(description);
-            }
-          }
-
-          // Put the publication text before its attached photo or video.
-          card.appendChild(body);
-
-          const mediaUrl = getMediaUrl(item.fileUrl);
-          const mimeType = String(item.mimeType || item.mimetype || item.fileType || "").split(";")[0].trim().toLowerCase();
-
-          if (mediaUrl && mimeType.startsWith("image/")) {
-            const media = make("div", "news-media");
-            const image = make("img", "news-image");
-            image.src = mediaUrl;
-            image.alt = item.title || "Young Prince publication";
-            image.loading = "lazy";
-            media.appendChild(image);
-            media.addEventListener("click", () => openCommunityImage(image.src, image.alt));
-            card.appendChild(media);
-          } else if (mediaUrl && (
-            mimeType.startsWith("video/") ||
-            /\.(mp4|webm|ogg|mov|m4v)(?:$|[?#])/i.test(String(item.originalName || item.fileUrl || ""))
-          )) {
-            // Use the browser's native player directly in the post. This keeps
-            // the video visible and playable without relying on a modal overlay.
-            const media = make("div", "news-media");
-            const video = make("video", "news-video-preview");
-            const fallback = make("div", "news-video-fallback");
-            const link = make("a", "", "Open video in a new tab");
-            video.src = mediaUrl;
-            video.controls = true;
-            video.playsInline = true;
-            video.preload = "metadata";
-            video.setAttribute("aria-label", (item.title || "News") + " video");
-            link.href = mediaUrl;
-            link.target = "_blank";
-            link.rel = "noopener noreferrer";
-            fallback.append("If the video does not play here, ", link, ".");
-            video.addEventListener("error", () => {
-              if (!fallback.isConnected) media.appendChild(fallback);
-            });
-            media.append(video, fallback);
-            card.appendChild(media);
-          } else if (mediaUrl && mimeType.startsWith("audio/")) {
-            const audio = make("audio", "community-audio");
-            audio.src = mediaUrl;
-            audio.controls = true;
-            audio.preload = "metadata";
-            card.appendChild(audio);
-          }
-
-          if (item.originalName) {
-            const attachment = make("p", "news-attachment", "Attachment: " + item.originalName);
-            card.appendChild(attachment);
-          }
-
-          container.appendChild(card);
-        });
       } catch (error) {
-        container.replaceChildren(make("p", "upload-empty", "The news feed could not load right now. Please try again later."));
+        console.error("YOUNG PRINCE NEWS FEED ERROR:", error);
+        container.replaceChildren(
+          make(
+            "p",
+            "community-error",
+            "The News Feed could not load right now. Please refresh the page or try again shortly."
+          )
+        );
+      } finally {
+        container.setAttribute("aria-busy", "false");
       }
     }
+
     loadNews();
   })();
   </script>
