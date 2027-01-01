@@ -1649,6 +1649,7 @@ return card;
 
     function createNewsCard(item) {
       const card = make("article", "community-card");
+      card.id = "news-" + item.id;
       const body = make("div", "community-card-content");
       const category = make("span", "news-category", item.category || "News Feed");
       const title = make("h3", "", item.title || "Young Prince Update");
