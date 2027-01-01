@@ -1526,6 +1526,22 @@ nav a.account-button:hover {
         body.appendChild(make("small", "news-published", "Published " + publishedText));
       }
 
+if (item.source) {
+  body.appendChild(
+    make("small", "news-source", "Source: " + item.source)
+  );
+}
+
+if (item.verificationStatus) {
+  body.appendChild(
+    make(
+      "small",
+      "news-verification",
+      "Verification: " + item.verificationStatus
+    )
+  );
+}
+        
       if (item.description) {
         const description = renderDescription(item.description);
         const isLong =
