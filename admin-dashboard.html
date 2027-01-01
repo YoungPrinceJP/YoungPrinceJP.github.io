@@ -699,12 +699,14 @@ function showAdminSection(section) {
     const community = document.getElementById("communitySection");
     const thumbnails = document.getElementById("thumbnailSection");
     const stories = document.getElementById("storiesSection");
-    
+    const newsComments = document.getElementById("newsCommentsSection");
+
     media.style.display = "none";
     community.style.display = "none";
     thumbnails.style.display = "none";
     stories.style.display = "none";
-    
+    newsComments.style.display = "none";
+
     if (section === "media") {
         media.style.display = "block";
     }
@@ -714,47 +716,19 @@ function showAdminSection(section) {
     }
 
     if (section === "thumbnails") {
-    thumbnails.style.display = "block";
+        thumbnails.style.display = "block";
+    }
+
+    if (section === "stories") {
+        stories.style.display = "block";
+        loadStories();
+    }
+
+    if (section === "news-comments") {
+        newsComments.style.display = "block";
+        loadNewsComments();
+    }
 }
-
-   if (section === "stories") {
-    stories.style.display = "block";
-    loadStories();
-}
-}
-    
-const API_BASE_URL =
-    "https://youngprincejp-github-io.onrender.com";
-
-const token =
-    sessionStorage.getItem(
-        "youngPrinceAdminToken"
-    );
-
-const uploadsContainer =
-    document.getElementById(
-        "uploads"
-    );
-
-const message =
-    document.getElementById(
-        "message"
-    );
-
-const refreshButton =
-    document.getElementById(
-        "refreshButton"
-    );
-
-const thumbnailButton =
-    document.getElementById(
-        "thumbnailButton"
-    );
-
-const logoutButton =
-    document.getElementById(
-        "logoutButton"
-    );
 
 
 /* =========================
