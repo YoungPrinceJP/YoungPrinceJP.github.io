@@ -1464,6 +1464,9 @@ shareButton.addEventListener("click", async () => {
 
 body.appendChild(shareButton);
 
+// Add likes and comments to this publication
+addNewsEngagement(card, item);
+
 return card;
 
       if (mimeType.startsWith("image/")) {
