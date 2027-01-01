@@ -1601,7 +1601,7 @@ nav a.account-button:hover {
 
     function createNewsCard(item) {
       const card = make("article", "community-card");
-      card.id = "news-" + item.id;
+      card.id = "news-" + encodeURIComponent(String(item.id || "")).replace(/%/g, "-");
 
       const body = make("div", "community-card-content");
       const category = make("span", "news-category", item.category || "News Feed");
@@ -1650,7 +1650,7 @@ nav a.account-button:hover {
       shareButton.type = "button";
       shareButton.addEventListener("click", async () => {
         const shareUrl = window.location.origin +
-          window.location.pathname + "#news-" + encodeURIComponent(item.id);
+          window.location.pathname + "#news-" + encodeURIComponent(String(item.id || "")).replace(/%/g, "-");
         const shareData = {
           title: item.title || "Young Prince News",
           text: item.description
@@ -1688,21 +1688,39 @@ nav a.account-button:hover {
       return card;
     }
 
-// GET OR CREATE VISITOR ID
+// GET OR CREATE A STABLE VISITOR ID FOR LIKE TRACKING
+let fallbackVisitorId = "";
+
 function getNewsVisitorId() {
-  let visitorId = localStorage.getItem("ypNewsVisitorId");
+  const storageKey = "ypNewsVisitorId";
 
-  if (!visitorId) {
-    visitorId = crypto.randomUUID();
-    localStorage.setItem("ypNewsVisitorId", visitorId);
+  try {
+    let visitorId = window.localStorage.getItem(storageKey);
+
+    if (!visitorId) {
+      visitorId = (window.crypto && typeof window.crypto.randomUUID === "function")
+        ? window.crypto.randomUUID()
+        : "yp-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2);
+      window.localStorage.setItem(storageKey, visitorId);
+    }
+
+    return visitorId;
+  } catch (error) {
+    // Continue to allow likes if browser storage is unavailable.
+    if (!fallbackVisitorId) {
+      fallbackVisitorId = "yp-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2);
+    }
+    return fallbackVisitorId;
   }
-
-  return visitorId;
 }
 
 // LOAD NEWS ENGAGEMENT
 async function addNewsEngagement(card, item) {
-  const mediaId = encodeURIComponent(item.id);
+  if (!item || item.id === undefined || item.id === null || String(item.id).trim() === "") {
+    return;
+  }
+
+  const mediaId = encodeURIComponent(String(item.id));
   const visitorId = getNewsVisitorId();
 
   const panel = make("div", "news-engagement");
