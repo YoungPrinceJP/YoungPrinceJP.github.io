@@ -2125,6 +2125,179 @@ async function deleteOwnerPublication(id) {
 
     }
 }    
+
+/* =========================
+   NEWS COMMENTS MANAGER
+========================= */
+
+async function loadNewsComments() {
+
+    const list = document.getElementById("newsCommentsList");
+    const message = document.getElementById("newsCommentsMessage");
+
+    list.replaceChildren();
+    message.textContent = "Loading comments...";
+
+    try {
+
+        const response = await fetch(
+            API_BASE_URL + "/api/admin/media",
+            {
+                headers: {
+                    Authorization: "Bearer " + token
+                }
+            }
+        );
+
+        if (!response.ok) {
+            throw new Error("Could not load publications.");
+        }
+
+        const result = await response.json();
+
+        const publications = result.items || [];
+
+        const newsPublications = publications.filter(
+            item => item.category === "News Feed"
+        );
+
+        const commentGroups = await Promise.all(
+            newsPublications.map(async publication => {
+
+                const commentResponse = await fetch(
+                    API_BASE_URL +
+                    "/api/media/" +
+                    encodeURIComponent(publication.id) +
+                    "/comments"
+                );
+
+                if (!commentResponse.ok) {
+                    throw new Error("Could not load comments.");
+                }
+
+                const data = await commentResponse.json();
+
+                return (data.comments || []).map(comment => ({
+                    ...comment,
+                    mediaId: publication.id,
+                    publicationTitle: publication.title || "Untitled publication"
+                }));
+
+            })
+        );
+
+        const comments = commentGroups.flat();
+
+        comments.sort(
+            (a, b) => new Date(b.created_at) - new Date(a.created_at)
+        );
+
+        list.replaceChildren();
+
+        if (comments.length === 0) {
+            message.textContent = "No comments have been posted yet.";
+            return;
+        }
+
+        message.textContent = comments.length + " comment(s) found.";
+
+        comments.forEach(comment => {
+
+            const card = document.createElement("div");
+            card.className = "owner-section";
+
+            const title = document.createElement("h3");
+            title.textContent = comment.publicationTitle;
+
+            const name = document.createElement("strong");
+            name.textContent = comment.commenter_name;
+
+            const text = document.createElement("p");
+            text.textContent = comment.comment_text;
+
+            const date = document.createElement("small");
+            date.textContent = new Date(
+                comment.created_at
+            ).toLocaleString("en-NG", {
+                timeZone: "Africa/Lagos"
+            }) + " WAT";
+
+            const deleteButton = document.createElement("button");
+            deleteButton.type = "button";
+            deleteButton.className = "delete";
+            deleteButton.textContent = "Delete Comment";
+
+            deleteButton.addEventListener("click", async () => {
+
+                const confirmed = confirm(
+                    "Are you sure you want to delete this comment?"
+                );
+
+                if (!confirmed) return;
+
+                deleteButton.disabled = true;
+
+                try {
+
+                    const deleteResponse = await fetch(
+                        API_BASE_URL +
+                        "/api/admin/media/" +
+                        encodeURIComponent(comment.mediaId) +
+                        "/comments/" +
+                        comment.id,
+                        {
+                            method: "DELETE",
+                            headers: {
+                                Authorization: "Bearer " + token
+                            }
+                        }
+                    );
+
+                    const deleteResult = await deleteResponse.json();
+
+                    if (!deleteResponse.ok) {
+                        throw new Error(
+                            deleteResult.message || "Could not delete comment."
+                        );
+                    }
+
+                    await loadNewsComments();
+
+                } catch (error) {
+
+                    alert(error.message || "Comment deletion failed.");
+                    deleteButton.disabled = false;
+
+                }
+
+            });
+
+            card.append(
+                title,
+                name,
+                text,
+                date,
+                deleteButton
+            );
+
+            list.appendChild(card);
+
+        });
+
+    } catch (error) {
+
+        console.error("NEWS COMMENTS MANAGER ERROR:", error);
+        message.textContent = "Unable to load comments. Please try again.";
+
+    }
+}
+
+
+/* REFRESH NEWS COMMENTS */
+
+document
+    .getElementById("refreshNewsCommentsButton")
+    .addEventListener("click", loadNewsComments);
     
 /* =========================
    START
