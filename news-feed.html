@@ -1610,6 +1610,200 @@ if (item.verificationStatus) {
       return card;
     }
 
+// GET OR CREATE VISITOR ID
+function getNewsVisitorId() {
+  let visitorId = localStorage.getItem("ypNewsVisitorId");
+
+  if (!visitorId) {
+    visitorId = crypto.randomUUID();
+    localStorage.setItem("ypNewsVisitorId", visitorId);
+  }
+
+  return visitorId;
+}
+
+// LOAD NEWS ENGAGEMENT
+async function addNewsEngagement(card, item) {
+  const mediaId = encodeURIComponent(item.id);
+  const visitorId = getNewsVisitorId();
+
+  const panel = make("div", "news-engagement");
+
+  const actions = make("div", "news-engagement-actions");
+
+  const likeButton = make("button", "news-like", "♡ Like");
+  likeButton.type = "button";
+
+  const likeCount = make("span", "news-like-count", "0 likes");
+
+  actions.append(likeButton, likeCount);
+
+  const commentsHeading = make("h4", "news-comments-heading", "Comments");
+  const commentsList = make("div", "news-comments-list");
+
+  const commentForm = make("form", "news-comment-form");
+
+  const nameInput = document.createElement("input");
+  nameInput.type = "text";
+  nameInput.placeholder = "Your name";
+  nameInput.maxLength = 50;
+  nameInput.required = true;
+
+  const commentInput = document.createElement("textarea");
+  commentInput.placeholder = "Write a comment...";
+  commentInput.maxLength = 1000;
+  commentInput.required = true;
+
+  const submitButton = make("button", "news-comment-submit", "Post comment");
+  submitButton.type = "submit";
+
+  commentForm.append(nameInput, commentInput, submitButton);
+
+  panel.append(
+    actions,
+    commentsHeading,
+    commentsList,
+    commentForm
+  );
+
+  card.appendChild(panel);
+
+  // LOAD LIKES
+  async function refreshLikes() {
+    const response = await fetch(
+      API + "/api/media/" + mediaId +
+      "/likes?visitorId=" + encodeURIComponent(visitorId)
+    );
+
+    if (!response.ok) throw new Error("Could not load likes.");
+
+    const data = await response.json();
+
+    likeCount.textContent = data.likes + " likes";
+    likeButton.textContent = data.liked ? "♥ Liked" : "♡ Like";
+    likeButton.classList.toggle("is-liked", Boolean(data.liked));
+  }
+
+  // LOAD COMMENTS
+  async function refreshComments() {
+    const response = await fetch(
+      API + "/api/media/" + mediaId + "/comments"
+    );
+
+    if (!response.ok) throw new Error("Could not load comments.");
+
+    const data = await response.json();
+
+    commentsList.replaceChildren();
+
+    if (!data.comments || !data.comments.length) {
+      commentsList.appendChild(
+        make("p", "news-no-comments", "No comments yet. Be the first to comment.")
+      );
+      return;
+    }
+
+    data.comments.forEach(comment => {
+      const commentCard = make("div", "news-comment");
+
+      const commenter = make(
+        "strong",
+        "news-comment-name",
+        comment.commenter_name
+      );
+
+      const message = make(
+        "p",
+        "news-comment-text",
+        comment.comment_text
+      );
+
+      const date = make(
+        "small",
+        "news-comment-date",
+        new Date(comment.created_at).toLocaleString("en-NG", {
+          timeZone: "Africa/Lagos"
+        })
+      );
+
+      commentCard.append(commenter, message, date);
+      commentsList.appendChild(commentCard);
+    });
+  }
+
+  // LIKE OR UNLIKE
+  likeButton.addEventListener("click", async () => {
+    likeButton.disabled = true;
+
+    try {
+      const response = await fetch(
+        API + "/api/media/" + mediaId + "/likes",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ visitorId })
+        }
+      );
+
+      if (!response.ok) throw new Error("Like update failed.");
+
+      await refreshLikes();
+
+    } catch (error) {
+      console.error("LIKE ERROR:", error);
+      alert("Unable to update your like. Please try again.");
+    } finally {
+      likeButton.disabled = false;
+    }
+  });
+
+  // SUBMIT COMMENT
+  commentForm.addEventListener("submit", async event => {
+    event.preventDefault();
+
+    submitButton.disabled = true;
+
+    try {
+      const response = await fetch(
+        API + "/api/media/" + mediaId + "/comments",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name: nameInput.value.trim(),
+            comment: commentInput.value.trim()
+          })
+        }
+      );
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.message || "Comment submission failed.");
+      }
+
+      commentInput.value = "";
+
+      await refreshComments();
+
+    } catch (error) {
+      console.error("COMMENT ERROR:", error);
+      alert(error.message || "Unable to post comment.");
+    } finally {
+      submitButton.disabled = false;
+    }
+  });
+
+  try {
+    await Promise.all([refreshLikes(), refreshComments()]);
+  } catch (error) {
+    console.error("ENGAGEMENT LOAD ERROR:", error);
+    commentsList.appendChild(
+      make("p", "news-engagement-error", "Engagement information is temporarily unavailable.")
+    );
+  }
+}
+      
     async function loadNews() {
       container.setAttribute("aria-busy", "true");
       container.replaceChildren(
