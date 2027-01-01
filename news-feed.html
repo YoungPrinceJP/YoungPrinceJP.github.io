@@ -1142,7 +1142,103 @@ nav a.account-button:hover {
 #community .upload-item-body p{margin:6px 0;overflow-wrap:anywhere}
 #community .upload-empty{grid-column:1/-1;padding:18px;border:1px dashed rgba(255,255,255,.2);border-radius:12px;opacity:.8}
 @media(max-width:600px){#community .upload-panel{padding:14px}#community .upload-form{grid-template-columns:1fr}#community .upload-field.full{grid-column:auto}}
-</style>
+
+/* NEWS ENGAGEMENT */
+.news-engagement {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255,255,255,.12);
+}
+
+.news-engagement-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.news-like,
+.news-comment-submit,
+.news-share {
+  padding: 9px 15px;
+  border: 1px solid rgba(255,255,255,.18);
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.news-like.is-liked {
+  color: #ff6577;
+}
+
+.news-like-count {
+  font-size: 13px;
+  opacity: .75;
+}
+
+.news-comments-heading {
+  margin: 12px 0;
+}
+
+.news-comment {
+  padding: 12px;
+  margin-bottom: 10px;
+  border-radius: 9px;
+  background: rgba(255,255,255,.05);
+}
+
+.news-comment-name {
+  display: block;
+  margin-bottom: 5px;
+}
+
+.news-comment-text {
+  margin: 5px 0;
+  overflow-wrap: anywhere;
+}
+
+.news-comment-date {
+  font-size: 11px;
+  opacity: .65;
+}
+
+.news-comment-form {
+  display: grid;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.news-comment-form input,
+.news-comment-form textarea {
+  width: 100%;
+  padding: 11px;
+  border: 1px solid rgba(255,255,255,.18);
+  border-radius: 8px;
+  background: rgba(255,255,255,.06);
+  color: inherit;
+  font: inherit;
+}
+
+.news-comment-form textarea {
+  min-height: 85px;
+  resize: vertical;
+}
+
+.news-comment-form button {
+  justify-self: start;
+}
+
+.news-engagement button:disabled {
+  opacity: .5;
+  cursor: wait;
+}
+
+.news-no-comments,
+.news-engagement-error {
+  font-size: 13px;
+  opacity: .7;
+}
+    </style>
 </head>
 <body>
   <header>
