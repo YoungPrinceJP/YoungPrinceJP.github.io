@@ -1143,100 +1143,89 @@ nav a.account-button:hover {
 #community .upload-empty{grid-column:1/-1;padding:18px;border:1px dashed rgba(255,255,255,.2);border-radius:12px;opacity:.8}
 @media(max-width:600px){#community .upload-panel{padding:14px}#community .upload-form{grid-template-columns:1fr}#community .upload-field.full{grid-column:auto}}
 
-/* NEWS ENGAGEMENT */
-.news-engagement {
-  margin-top: 18px;
-  padding-top: 14px;
-  border-top: 1px solid rgba(255,255,255,.12);
+/* NEWS PUBLICATION DETAILS AND ENGAGEMENT */
+#newsFeedItems .news-source,
+#newsFeedItems .news-verification {
+  display: block;
+  margin: 5px 0;
+  color: #665b70;
+  font-size: 12px;
+  overflow-wrap: anywhere;
 }
 
-.news-engagement-actions {
+#newsFeedItems .news-verification {
+  font-weight: 700;
+}
+
+#newsFeedItems .news-share,
+#newsFeedItems .news-like,
+#newsFeedItems .news-comment-submit {
+  padding: 9px 15px;
+  border: 1px solid #ded5e5;
+  border-radius: 8px;
+  background: #f5f0f8;
+  color: #59316e;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+#newsFeedItems .news-share { margin-top: 14px; }
+#newsFeedItems .news-share:hover,
+#newsFeedItems .news-like:hover,
+#newsFeedItems .news-comment-submit:hover { background: #eee5f3; }
+
+#newsFeedItems .news-engagement {
+  margin: 0 22px 20px;
+  padding-top: 15px;
+  border-top: 1px solid #eee8f0;
+  color: #39313f;
+}
+
+#newsFeedItems .news-engagement-actions {
   display: flex;
   align-items: center;
   gap: 12px;
   margin-bottom: 18px;
 }
 
-.news-like,
-.news-comment-submit,
-.news-share {
-  padding: 9px 15px;
-  border: 1px solid rgba(255,255,255,.18);
-  border-radius: 8px;
-  cursor: pointer;
-  font-weight: 600;
-}
+#newsFeedItems .news-like.is-liked { color: #c52d50; }
+#newsFeedItems .news-like-count { color: #756d79; font-size: 13px; }
+#newsFeedItems .news-comments-heading { margin: 12px 0; color: #30203e; }
 
-.news-like.is-liked {
-  color: #ff6577;
-}
-
-.news-like-count {
-  font-size: 13px;
-  opacity: .75;
-}
-
-.news-comments-heading {
-  margin: 12px 0;
-}
-
-.news-comment {
+#newsFeedItems .news-comment {
   padding: 12px;
   margin-bottom: 10px;
+  border: 1px solid #eee8f0;
   border-radius: 9px;
-  background: rgba(255,255,255,.05);
+  background: #faf8fb;
 }
 
-.news-comment-name {
-  display: block;
-  margin-bottom: 5px;
-}
+#newsFeedItems .news-comment-name { display: block; margin-bottom: 5px; color: #30203e; }
+#newsFeedItems .news-comment-text { margin: 5px 0; color: #49424f; overflow-wrap: anywhere; }
+#newsFeedItems .news-comment-date { color: #817887; font-size: 11px; }
 
-.news-comment-text {
-  margin: 5px 0;
-  overflow-wrap: anywhere;
-}
-
-.news-comment-date {
-  font-size: 11px;
-  opacity: .65;
-}
-
-.news-comment-form {
-  display: grid;
-  gap: 10px;
-  margin-top: 15px;
-}
-
-.news-comment-form input,
-.news-comment-form textarea {
+#newsFeedItems .news-comment-form { display: grid; gap: 10px; margin-top: 15px; }
+#newsFeedItems .news-comment-form input,
+#newsFeedItems .news-comment-form textarea {
+  box-sizing: border-box;
   width: 100%;
   padding: 11px;
-  border: 1px solid rgba(255,255,255,.18);
+  border: 1px solid #ded5e5;
   border-radius: 8px;
-  background: rgba(255,255,255,.06);
-  color: inherit;
+  background: #fff;
+  color: #241337;
   font: inherit;
 }
 
-.news-comment-form textarea {
-  min-height: 85px;
-  resize: vertical;
-}
+#newsFeedItems .news-comment-form textarea { min-height: 85px; resize: vertical; }
+#newsFeedItems .news-comment-form button { justify-self: start; }
+#newsFeedItems .news-engagement button:disabled { opacity: .5; cursor: wait; }
+#newsFeedItems .news-no-comments,
+#newsFeedItems .news-engagement-error { color: #756d79; font-size: 13px; }
 
-.news-comment-form button {
-  justify-self: start;
-}
-
-.news-engagement button:disabled {
-  opacity: .5;
-  cursor: wait;
-}
-
-.news-no-comments,
-.news-engagement-error {
-  font-size: 13px;
-  opacity: .7;
+@media (max-width: 600px) {
+  #newsFeedItems .news-engagement { margin-left: 16px; margin-right: 16px; }
 }
     </style>
 </head>
@@ -1524,46 +1513,9 @@ nav a.account-button:hover {
       }
     }
 
-    addMedia(card, item, mediaUrl, mimeType);
-
-// Share publication
-const shareButton = make("button", "news-share", "↗ Share");
-shareButton.type = "button";
-
-shareButton.addEventListener("click", async () => {
-  const shareUrl = window.location.origin +
-    window.location.pathname + "#news-" + encodeURIComponent(item.id);
-
-  const shareData = {
-    title: item.title || "Young Prince News",
-    text: item.description
-      ? String(item.description).slice(0, 180)
-      : "Read this report on Young Prince News.",
-    url: shareUrl
-  };
-
-  try {
-    if (navigator.share) {
-      await navigator.share(shareData);
-    } else if (navigator.clipboard) {
-      await navigator.clipboard.writeText(shareUrl);
-      shareButton.textContent = "Link copied!";
-    } else {
-      window.prompt("Copy this publication link:", shareUrl);
-    }
-  } catch (error) {
-    if (error.name !== "AbortError") {
-      console.error("Share failed:", error);
-    }
-  }
-});
-
-body.appendChild(shareButton);
-
-// Add likes and comments to this publication
-addNewsEngagement(card, item);
-
-return card;
+    // ADD PUBLICATION MEDIA
+    function addMedia(card, item, mediaUrl, mimeType) {
+      if (!mediaUrl) return;
 
       if (mimeType.startsWith("image/")) {
         const media = make("div", "news-media");
@@ -1650,10 +1602,10 @@ return card;
     function createNewsCard(item) {
       const card = make("article", "community-card");
       card.id = "news-" + item.id;
+
       const body = make("div", "community-card-content");
       const category = make("span", "news-category", item.category || "News Feed");
       const title = make("h3", "", item.title || "Young Prince Update");
-
       body.append(category, title);
 
       const publishedText = formatPublishedDate(item);
@@ -1661,22 +1613,16 @@ return card;
         body.appendChild(make("small", "news-published", "Published " + publishedText));
       }
 
-if (item.source) {
-  body.appendChild(
-    make("small", "news-source", "Source: " + item.source)
-  );
-}
+      if (item.source) {
+        body.appendChild(make("small", "news-source", "Source: " + item.source));
+      }
 
-if (item.verificationStatus) {
-  body.appendChild(
-    make(
-      "small",
-      "news-verification",
-      "Verification: " + item.verificationStatus
-    )
-  );
-}
-        
+      if (item.verificationStatus) {
+        body.appendChild(
+          make("small", "news-verification", "Verification: " + item.verificationStatus)
+        );
+      }
+
       if (item.description) {
         const description = renderDescription(item.description);
         const isLong =
@@ -1699,6 +1645,37 @@ if (item.verificationStatus) {
         }
       }
 
+      // Share publication
+      const shareButton = make("button", "news-share", "↗ Share");
+      shareButton.type = "button";
+      shareButton.addEventListener("click", async () => {
+        const shareUrl = window.location.origin +
+          window.location.pathname + "#news-" + encodeURIComponent(item.id);
+        const shareData = {
+          title: item.title || "Young Prince News",
+          text: item.description
+            ? String(item.description).slice(0, 180)
+            : "Read this report on Young Prince News.",
+          url: shareUrl
+        };
+
+        try {
+          if (navigator.share) {
+            await navigator.share(shareData);
+          } else if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(shareUrl);
+            shareButton.textContent = "Link copied!";
+            window.setTimeout(() => { shareButton.textContent = "↗ Share"; }, 2200);
+          } else {
+            window.prompt("Copy this publication link:", shareUrl);
+          }
+        } catch (error) {
+          if (error.name !== "AbortError") {
+            console.error("Share failed:", error);
+          }
+        }
+      });
+      body.appendChild(shareButton);
       card.appendChild(body);
 
       const mediaUrl = getMediaUrl(item.fileUrl);
@@ -1707,6 +1684,7 @@ if (item.verificationStatus) {
       ).split(";")[0].trim().toLowerCase();
 
       addMedia(card, item, mediaUrl, mimeType);
+      addNewsEngagement(card, item);
       return card;
     }
 
